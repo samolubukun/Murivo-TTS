@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use Murivo-TTS, please cite it as below.
+title: "Murivo-TTS: compact 48 kHz text-to-speech for African languages"
+type: software
+authors:
+  - family-names: Olubukun
+    given-names: Samuel
+repository-code: https://github.com/samolubukun/Murivo-TTS
+license: Apache-2.0
+version: 1.0.0

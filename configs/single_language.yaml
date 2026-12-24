@@ -1,0 +1,22 @@
+# One language, two stages (the way the released Yoruba, Hausa and Igbo models were trained).
+# Change `languages` and `name`, or pass --set languages=hausa --set name=hausa.
+name: yoruba
+languages: [yoruba]
+base: english
+max_clips: 3000
+steps: 5000
+freeze_steps: 300
+lr_freeze: 1.0e-4
+lr: 2.0e-5
+batch_size: 16
+# Stage one reads studio narration where OpenBible has the language; other languages use WaxalNLP.
+sources:
+  yoruba: [multilingual-tts/open-bible, Yoruba]
+  hausa: [multilingual-tts/open-bible, Hausa]
+  igbo: [multilingual-tts/open-bible, Igbo]
+# Stage two adds conversational pacing for languages listed here.
+stage2_steps: 1800
+stage2_sources:
+  yoruba: [benjaminogbonna/nigerian_common_voice_dataset, yoruba]
+  hausa: [benjaminogbonna/nigerian_common_voice_dataset, hausa]
+  igbo: [benjaminogbonna/nigerian_common_voice_dataset, igbo]

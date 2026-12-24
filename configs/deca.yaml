@@ -1,0 +1,13 @@
+# Ten languages, trained together from the English model. Not yet run at full length.
+name: deca
+languages: [swahili, hausa, yoruba, igbo, luganda, fulfulde, luo, twi, ewe, wolof]
+base: english
+max_clips: 2000
+max_clips_per_language: {wolof: 3000}
+steps: 40000
+freeze_steps: 2000
+warmup_steps: 500
+# Higher rates than the single-language recipe: the model has to learn new languages, not only refine one.
+lr_freeze: 1.5e-4
+lr: 5.0e-5
+batch_size: 16

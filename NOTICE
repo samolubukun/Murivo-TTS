@@ -1,0 +1,9 @@
+Murivo-TTS
+Copyright 2026 Samuel Olubukun
+
+The acoustic model architecture builds on Rápido TTS by Anurag Kanade
+(https://github.com/anurag12-webster/rapido-tts), Apache License 2.0.
+The pretrained Murivo English model was initialised from Rápido's Brazilian Portuguese weights.
+
+murivo/codec.py is vendored from rapido-tts (rapido/_vae.py, commit 8ee2d2a), which takes it from
+VoxCPM by OpenBMB (https://github.com/OpenBMB/VoxCPM), Apache License 2.0.

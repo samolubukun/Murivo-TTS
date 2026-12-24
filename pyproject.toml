@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "murivo-tts"
+version = "1.0.0"
+description = "Compact 48 kHz flow-matching text-to-speech for African languages and English"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Samuel Olubukun" }]
+keywords = ["text-to-speech", "flow-matching", "diffusion-transformer", "african-languages", "48khz"]
+dependencies = ["torch>=2.1", "numpy>=1.24", "huggingface_hub>=0.23", "pydantic>=2", "pyyaml>=6"]
+
+[project.optional-dependencies]
+train = ["torchaudio>=2.1", "datasets>=2.19", "soundfile>=0.12"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+murivo = "murivo.cli:main"
+
+[project.urls]
+Repository = "https://github.com/samolubukun/Murivo-TTS"
+Models = "https://huggingface.co/samuelolubukun"
+
+[tool.setuptools]
+packages = ["murivo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+extend-exclude = ["murivo/codec.py", "murivo/model.py", "notebooks"]  # codec and model keep upstream names
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E731"]

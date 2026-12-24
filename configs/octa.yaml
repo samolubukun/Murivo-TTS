@@ -1,0 +1,12 @@
+# Eight languages, trained together from the English model. Not yet run at full length.
+name: octa
+languages: [swahili, hausa, yoruba, igbo, luganda, fulfulde, luo, twi]
+base: english
+max_clips: 2000
+steps: 30000
+freeze_steps: 1500
+warmup_steps: 500
+# Higher rates than the single-language recipe: the model has to learn new languages, not only refine one.
+lr_freeze: 1.5e-4
+lr: 5.0e-5
+batch_size: 16

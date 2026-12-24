@@ -1,0 +1,2 @@
+# The notebooks are generated from murivo/ (scripts/make_notebooks.py): leave them out of language statistics.
+notebooks/*.ipynb linguist-generated=true linguist-detectable=false
